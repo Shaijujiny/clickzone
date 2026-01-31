@@ -1,0 +1,159 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
+
+/* Clickzon Design System - Dark Sophisticated Tech Agency */
+
+@layer base {
+  :root {
+    --background: 200 27% 6%;
+    --foreground: 195 43% 93%;
+
+    --card: 200 25% 8%;
+    --card-foreground: 195 43% 93%;
+
+    --popover: 200 25% 8%;
+    --popover-foreground: 195 43% 93%;
+
+    --primary: 177 72% 44%;
+    --primary-foreground: 200 27% 6%;
+
+    --secondary: 171 56% 56%;
+    --secondary-foreground: 200 27% 6%;
+
+    --muted: 200 20% 12%;
+    --muted-foreground: 195 20% 60%;
+
+    --accent: 177 72% 44%;
+    --accent-foreground: 200 27% 6%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 177 50% 20%;
+    --input: 200 20% 15%;
+    --ring: 177 72% 44%;
+
+    --radius: 0.75rem;
+
+    /* Custom Clickzon tokens */
+    --glow-primary: 177 72% 44%;
+    --glow-secondary: 171 56% 56%;
+    --gradient-start: 177 72% 44%;
+    --gradient-end: 171 56% 56%;
+    --surface-glass: 200 25% 10%;
+  }
+
+  .dark {
+    --background: 200 27% 6%;
+    --foreground: 195 43% 93%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'IBM Plex Sans', sans-serif;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-card/50 backdrop-blur-xl border border-border/30 rounded-xl;
+    box-shadow: 
+      0 0 0 1px rgba(31, 191, 184, 0.1),
+      0 4px 20px rgba(0, 0, 0, 0.3),
+      inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  }
+
+  .glass-card-hover {
+    @apply glass-card transition-all duration-500;
+  }
+
+  .glass-card-hover:hover {
+    box-shadow: 
+      0 0 0 1px rgba(31, 191, 184, 0.3),
+      0 8px 40px rgba(31, 191, 184, 0.15),
+      inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    transform: translateY(-4px);
+  }
+
+  .glow-text {
+    text-shadow: 0 0 40px hsl(var(--primary) / 0.5);
+  }
+
+  .gradient-text {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--secondary)));
+  }
+
+  .gradient-border {
+    position: relative;
+  }
+
+  .gradient-border::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    border-radius: inherit;
+    background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--secondary)));
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+  }
+
+  .section-container {
+    @apply max-w-7xl mx-auto px-6 lg:px-8;
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .animate-pulse-glow {
+    animation: pulse-glow 3s ease-in-out infinite;
+  }
+
+  .animate-gradient {
+    background-size: 200% 200%;
+    animation: gradient-shift 8s ease infinite;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 1; }
+}
+
+@keyframes gradient-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
